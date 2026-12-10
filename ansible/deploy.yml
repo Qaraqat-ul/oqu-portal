@@ -1,0 +1,14 @@
+- name: Deploy educational portal
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Start Docker Compose services
+      ansible.builtin.command: docker compose up -d --build --wait
+      args:
+        chdir: "{{ playbook_dir }}/.."
+
+    - name: Check portal health
+      ansible.builtin.uri:
+        url: http://localhost:8080/health
+        status_code: 200
